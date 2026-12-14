@@ -1,0 +1,427 @@
+{
+  "dataset": {
+    "enrolments": 1044,
+    "students": 662,
+    "mathematics": 395,
+    "portuguese": 649
+  },
+  "audit": [
+    {
+      "check": "Mathematics: final grade 0",
+      "count": 38,
+      "action": "kept as a fail (no final exam)"
+    },
+    {
+      "check": "Portuguese: final grade 0",
+      "count": 15,
+      "action": "kept as a fail (no final exam)"
+    },
+    {
+      "check": "Final grade 0 with absences above 0",
+      "count": 0,
+      "action": "none: every 0 has 0 absences, a sign of a missing exam"
+    },
+    {
+      "check": "Final grade 0 with a period-2 grade above 0",
+      "count": 33,
+      "action": "dropped out after period 2"
+    },
+    {
+      "check": "Enrolments of students present in both subjects",
+      "count": 744,
+      "action": "grouped so a student is never in train and test"
+    },
+    {
+      "check": "Rows whose matching key is not unique in its subject",
+      "count": 31,
+      "action": "grouped together (conservative)"
+    }
+  ],
+  "kpis": {
+    "At enrolment|Logistic regression|Stratified K-fold over rows": 0.7661,
+    "At enrolment|Logistic regression|Grouped K-fold over students": 0.7662,
+    "At enrolment|LightGBM|Stratified K-fold over rows": 0.7832,
+    "At enrolment|LightGBM|Grouped K-fold over students": 0.7714,
+    "After period 1|Logistic regression|Stratified K-fold over rows": 0.9304,
+    "After period 1|Logistic regression|Grouped K-fold over students": 0.9302,
+    "After period 1|LightGBM|Stratified K-fold over rows": 0.9296,
+    "After period 1|LightGBM|Grouped K-fold over students": 0.9274,
+    "After period 2|Logistic regression|Stratified K-fold over rows": 0.9659,
+    "After period 2|Logistic regression|Grouped K-fold over students": 0.9642,
+    "After period 2|LightGBM|Stratified K-fold over rows": 0.9673,
+    "After period 2|LightGBM|Grouped K-fold over students": 0.9645,
+    "fail_rate_pct": 22.0,
+    "recall_top20_enrolment_logit": 44.9,
+    "recall_top20_period1_logit": 66.0,
+    "top_driver": "subject_math"
+  },
+  "discrimination": [
+    {
+      "stage": "After period 1",
+      "protocol": "Grouped K-fold over students",
+      "model": "LightGBM",
+      "auc_mean": 0.9274,
+      "auc_std": 0.0035,
+      "pr_auc_mean": 0.7612,
+      "pr_auc_std": 0.0094
+    },
+    {
+      "stage": "After period 1",
+      "protocol": "Grouped K-fold over students",
+      "model": "Logistic regression",
+      "auc_mean": 0.9302,
+      "auc_std": 0.0026,
+      "pr_auc_mean": 0.7741,
+      "pr_auc_std": 0.0059
+    },
+    {
+      "stage": "After period 1",
+      "protocol": "Stratified K-fold over rows",
+      "model": "LightGBM",
+      "auc_mean": 0.9296,
+      "auc_std": 0.0025,
+      "pr_auc_mean": 0.7744,
+      "pr_auc_std": 0.0093
+    },
+    {
+      "stage": "After period 1",
+      "protocol": "Stratified K-fold over rows",
+      "model": "Logistic regression",
+      "auc_mean": 0.9304,
+      "auc_std": 0.0028,
+      "pr_auc_mean": 0.7801,
+      "pr_auc_std": 0.0051
+    },
+    {
+      "stage": "After period 2",
+      "protocol": "Grouped K-fold over students",
+      "model": "LightGBM",
+      "auc_mean": 0.9645,
+      "auc_std": 0.0023,
+      "pr_auc_mean": 0.8998,
+      "pr_auc_std": 0.0051
+    },
+    {
+      "stage": "After period 2",
+      "protocol": "Grouped K-fold over students",
+      "model": "Logistic regression",
+      "auc_mean": 0.9642,
+      "auc_std": 0.0019,
+      "pr_auc_mean": 0.8974,
+      "pr_auc_std": 0.0034
+    },
+    {
+      "stage": "After period 2",
+      "protocol": "Stratified K-fold over rows",
+      "model": "LightGBM",
+      "auc_mean": 0.9673,
+      "auc_std": 0.0006,
+      "pr_auc_mean": 0.9082,
+      "pr_auc_std": 0.0015
+    },
+    {
+      "stage": "After period 2",
+      "protocol": "Stratified K-fold over rows",
+      "model": "Logistic regression",
+      "auc_mean": 0.9659,
+      "auc_std": 0.0014,
+      "pr_auc_mean": 0.9028,
+      "pr_auc_std": 0.0036
+    },
+    {
+      "stage": "At enrolment",
+      "protocol": "Grouped K-fold over students",
+      "model": "LightGBM",
+      "auc_mean": 0.7714,
+      "auc_std": 0.0071,
+      "pr_auc_mean": 0.496,
+      "pr_auc_std": 0.0211
+    },
+    {
+      "stage": "At enrolment",
+      "protocol": "Grouped K-fold over students",
+      "model": "Logistic regression",
+      "auc_mean": 0.7662,
+      "auc_std": 0.0067,
+      "pr_auc_mean": 0.4927,
+      "pr_auc_std": 0.005
+    },
+    {
+      "stage": "At enrolment",
+      "protocol": "Stratified K-fold over rows",
+      "model": "LightGBM",
+      "auc_mean": 0.7832,
+      "auc_std": 0.0043,
+      "pr_auc_mean": 0.5282,
+      "pr_auc_std": 0.0102
+    },
+    {
+      "stage": "At enrolment",
+      "protocol": "Stratified K-fold over rows",
+      "model": "Logistic regression",
+      "auc_mean": 0.7661,
+      "auc_std": 0.0039,
+      "pr_auc_mean": 0.5027,
+      "pr_auc_std": 0.0073
+    }
+  ],
+  "capacity": [
+    {
+      "stage": "After period 1",
+      "model": "LightGBM",
+      "capacity_pct": 10.0,
+      "recall_pct": 37.6522
+    },
+    {
+      "stage": "After period 1",
+      "model": "LightGBM",
+      "capacity_pct": 20.0,
+      "recall_pct": 64.9565
+    },
+    {
+      "stage": "After period 1",
+      "model": "LightGBM",
+      "capacity_pct": 30.0,
+      "recall_pct": 85.1304
+    },
+    {
+      "stage": "After period 1",
+      "model": "LightGBM",
+      "capacity_pct": 40.0,
+      "recall_pct": 94.2609
+    },
+    {
+      "stage": "After period 1",
+      "model": "LightGBM",
+      "capacity_pct": 50.0,
+      "recall_pct": 98.2609
+    },
+    {
+      "stage": "After period 1",
+      "model": "Logistic regression",
+      "capacity_pct": 10.0,
+      "recall_pct": 39.0435
+    },
+    {
+      "stage": "After period 1",
+      "model": "Logistic regression",
+      "capacity_pct": 20.0,
+      "recall_pct": 66.0
+    },
+    {
+      "stage": "After period 1",
+      "model": "Logistic regression",
+      "capacity_pct": 30.0,
+      "recall_pct": 84.3478
+    },
+    {
+      "stage": "After period 1",
+      "model": "Logistic regression",
+      "capacity_pct": 40.0,
+      "recall_pct": 95.1304
+    },
+    {
+      "stage": "After period 1",
+      "model": "Logistic regression",
+      "capacity_pct": 50.0,
+      "recall_pct": 98.5217
+    },
+    {
+      "stage": "After period 2",
+      "model": "LightGBM",
+      "capacity_pct": 10.0,
+      "recall_pct": 44.7826
+    },
+    {
+      "stage": "After period 2",
+      "model": "LightGBM",
+      "capacity_pct": 20.0,
+      "recall_pct": 76.2609
+    },
+    {
+      "stage": "After period 2",
+      "model": "LightGBM",
+      "capacity_pct": 30.0,
+      "recall_pct": 91.1304
+    },
+    {
+      "stage": "After period 2",
+      "model": "LightGBM",
+      "capacity_pct": 40.0,
+      "recall_pct": 98.6957
+    },
+    {
+      "stage": "After period 2",
+      "model": "LightGBM",
+      "capacity_pct": 50.0,
+      "recall_pct": 99.1304
+    },
+    {
+      "stage": "After period 2",
+      "model": "Logistic regression",
+      "capacity_pct": 10.0,
+      "recall_pct": 44.0
+    },
+    {
+      "stage": "After period 2",
+      "model": "Logistic regression",
+      "capacity_pct": 20.0,
+      "recall_pct": 75.913
+    },
+    {
+      "stage": "After period 2",
+      "model": "Logistic regression",
+      "capacity_pct": 30.0,
+      "recall_pct": 91.3913
+    },
+    {
+      "stage": "After period 2",
+      "model": "Logistic regression",
+      "capacity_pct": 40.0,
+      "recall_pct": 97.8261
+    },
+    {
+      "stage": "After period 2",
+      "model": "Logistic regression",
+      "capacity_pct": 50.0,
+      "recall_pct": 99.3913
+    },
+    {
+      "stage": "At enrolment",
+      "model": "LightGBM",
+      "capacity_pct": 10.0,
+      "recall_pct": 26.7826
+    },
+    {
+      "stage": "At enrolment",
+      "model": "LightGBM",
+      "capacity_pct": 20.0,
+      "recall_pct": 43.3043
+    },
+    {
+      "stage": "At enrolment",
+      "model": "LightGBM",
+      "capacity_pct": 30.0,
+      "recall_pct": 57.0435
+    },
+    {
+      "stage": "At enrolment",
+      "model": "LightGBM",
+      "capacity_pct": 40.0,
+      "recall_pct": 71.6522
+    },
+    {
+      "stage": "At enrolment",
+      "model": "LightGBM",
+      "capacity_pct": 50.0,
+      "recall_pct": 81.8261
+    },
+    {
+      "stage": "At enrolment",
+      "model": "Logistic regression",
+      "capacity_pct": 10.0,
+      "recall_pct": 26.8696
+    },
+    {
+      "stage": "At enrolment",
+      "model": "Logistic regression",
+      "capacity_pct": 20.0,
+      "recall_pct": 44.8696
+    },
+    {
+      "stage": "At enrolment",
+      "model": "Logistic regression",
+      "capacity_pct": 30.0,
+      "recall_pct": 58.5217
+    },
+    {
+      "stage": "At enrolment",
+      "model": "Logistic regression",
+      "capacity_pct": 40.0,
+      "recall_pct": 69.913
+    },
+    {
+      "stage": "At enrolment",
+      "model": "Logistic regression",
+      "capacity_pct": 50.0,
+      "recall_pct": 80.087
+    }
+  ],
+  "drivers": [
+    {
+      "feature": "subject_math",
+      "log_odds_per_sd": 0.7667,
+      "abs_effect": 0.7667
+    },
+    {
+      "feature": "failures",
+      "log_odds_per_sd": 0.6146,
+      "abs_effect": 0.6146
+    },
+    {
+      "feature": "school_MS",
+      "log_odds_per_sd": 0.4472,
+      "abs_effect": 0.4472
+    },
+    {
+      "feature": "higher_yes",
+      "log_odds_per_sd": -0.3166,
+      "abs_effect": 0.3166
+    },
+    {
+      "feature": "goout",
+      "log_odds_per_sd": 0.2996,
+      "abs_effect": 0.2996
+    },
+    {
+      "feature": "schoolsup_yes",
+      "log_odds_per_sd": 0.1978,
+      "abs_effect": 0.1978
+    },
+    {
+      "feature": "studytime",
+      "log_odds_per_sd": -0.1589,
+      "abs_effect": 0.1589
+    },
+    {
+      "feature": "nursery_yes",
+      "log_odds_per_sd": 0.1444,
+      "abs_effect": 0.1444
+    },
+    {
+      "feature": "romantic_yes",
+      "log_odds_per_sd": 0.1398,
+      "abs_effect": 0.1398
+    },
+    {
+      "feature": "famsup_yes",
+      "log_odds_per_sd": 0.1324,
+      "abs_effect": 0.1324
+    },
+    {
+      "feature": "Mjob_services",
+      "log_odds_per_sd": -0.1189,
+      "abs_effect": 0.1189
+    },
+    {
+      "feature": "traveltime",
+      "log_odds_per_sd": -0.1172,
+      "abs_effect": 0.1172
+    },
+    {
+      "feature": "guardian_father",
+      "log_odds_per_sd": -0.1068,
+      "abs_effect": 0.1068
+    },
+    {
+      "feature": "guardian_mother",
+      "log_odds_per_sd": 0.1054,
+      "abs_effect": 0.1054
+    },
+    {
+      "feature": "Mjob_other",
+      "log_odds_per_sd": 0.1052,
+      "abs_effect": 0.1052
+    }
+  ]
+}
